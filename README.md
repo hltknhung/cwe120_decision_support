@@ -14,21 +14,19 @@ This is a paper-specific research artifact.
 - Cost-sensitive alert selection and capacity-constrained prioritization.
 - Reported supplementary comparisons, tables, and decision-analysis figure generation.
 
-## Repository structure
+## Included modules
 
-```text
-.
-├── build_from_hdf5.py
-├── cwe120_core.py
-├── supp_experiments.py
-├── step3_experiments.py
-├── rq4_lightgbm.py
-├── make_tables.py
-├── make_fig_decision_lgb.py
-├── reproduce.py
-├── requirements.txt
-└── README.md
-```
+- `cwe120_core.py`: source-code feature extraction, token preprocessing,
+  feature-representation construction, model fitting, prediction, and core
+  evaluation helpers.
+- `decision_support.py`: validation-based F1 and cost-sensitive threshold
+  selection, alert conversion, risk ranking, review-budget evaluation,
+  API-presence rules, cost calculation, and bootstrap intervals.
+- `model_extensions.py`: supplementary logistic-regression,
+  histogram-based gradient-boosting, and LightGBM model-fitting helpers.
+- `flawfinder_utils.py`: parsing Flawfinder CSV findings and creating
+  function-level alert and ranking outputs.
+
 
 ## Data
 
