@@ -1,12 +1,10 @@
 # An Empirical Decision-Support Framework for CWE-120 Alert Prioritization Using Machine Learning
 
-Code accompanying the paper of the same title (KES-IDT 2027).
-
 M. L. Méndez Pérez, J. G. Barco Pacheco, H. L. T. K. Nhung, R. Silhavy, P. Silhavy
 
 ## Overview
 
-The study examines how security teams can decide which C/C++ functions to inspect first for CWE-120 (Buffer Copy without Checking Size of Input). Functions from the Draper VDISC benchmark are represented by static code metrics, token N-grams, or both, and are scored with logistic regression and gradient-boosting classifiers. A decision layer turns these scores into review decisions when missed functions and false alarms have different costs, or when only a fixed share of functions can be reviewed. Learned models are compared with API-call rules and the Flawfinder static analyzer. Model settings, decision thresholds and the compared models are selected on validation data; the test partition is used only for the final evaluation.
+The study examines how security teams can decide which C/C++ functions to inspect first for CWE-120 (Buffer Copy without Checking Size of Input). Functions from the Draper VDISC benchmark are represented by static code metrics, token N-grams, or both, and are scored with logistic regression and gradient-boosting classifiers. A decision layer turns these scores into review decisions when missed functions and false alarms have different costs, or when only a fixed share of functions can be reviewed. Learned models are compared with API-call rules and the Flawfinder static analyzer. Model settings, decision thresholds, and the compared models are selected on validation data; the test partition is used only for the final evaluation.
 
 ## Repository structure
 
@@ -39,7 +37,7 @@ Results are written as CSV files to `results/`. A complete run on a CPU takes se
 
 ## License
 
-Copyright © 2026 the authors. All rights reserved. The code is made available for reviewing and verifying the results of the paper; any other use requires the written permission of the authors (see `LICENSE`).
+Copyright © 2026 the authors. All rights reserved. The code is made available for review and verification of the paper's results; any other use requires the authors' written permission (see `LICENSE`).
 
 ## Citation
 
