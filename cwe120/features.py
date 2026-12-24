@@ -10,16 +10,6 @@ from sklearn.preprocessing import StandardScaler
 from .config import (API_CALLS, MIN_DOCUMENT_FREQUENCY, N_STRUCTURAL, NGRAM_RANGE,
                      VOCABULARY_SAMPLE, VOCABULARY_SIZE)
 
-TOKEN = re.compile(r"[A-Za-z_]\w*|\d+|==|!=|<=|>=|&&|\|\||->|\+\+|--|[^\s\w]")
-_BRANCHES = ["if", "else", "for", "while", "switch", "case", "&&", "||", "?", "goto"]
-_COMMENT = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
-_STRING = re.compile(r'"(?:\\.|[^"\\\n])*"')
-
-STRUCTURAL_NAMES = ["lines", "non_empty_lines", "comment_lines", "tokens", "cyclomatic", "max_brace_depth",
-                    "pointers", "arrays", "calls", "avg_line_length"]
-METRIC_NAMES = STRUCTURAL_NAMES + [f"calls_{f}" for f in API_CALLS]
-
-
 def static_metrics(code):
     """Ten structural metrics followed by the counts of the eleven API calls."""
     lines = code.split("\n")
@@ -64,22 +54,6 @@ def metric_representations(scaled, index):
 
 def remove_comments_and_strings(code):
     return _STRING.sub(" ", _COMMENT.sub(" ", code))
-
-
-def ngram_representation(partitions, seed, sample_size=VOCABULARY_SAMPLE, chunk=100_000):
-    """M2: sublinear TF-IDF of token 1-3-grams; vocabulary and IDF learned on a random training sample."""
-    train = partitions.index["train"]
-    rng = np.random.default_rng(seed)
-    sample = train if sample_size >= len(train) else rng.choice(train, sample_size, replace=False)
-    vectorizer = TfidfVectorizer(preprocessor=remove_comments_and_strings, token_pattern=TOKEN.pattern,
-                                 lowercase=False, ngram_range=NGRAM_RANGE, max_features=VOCABULARY_SIZE,
-                                 min_df=MIN_DOCUMENT_FREQUENCY, sublinear_tf=True, dtype=np.float32)
-    vectorizer.fit(partitions.source.iloc[sample])
-    m2 = {}
-    for part, ix in partitions.index.items():
-        blocks = [vectorizer.transform(partitions.source.iloc[ix[i:i + chunk]]) for i in range(0, len(ix), chunk)]
-        m2[part] = sp.vstack(blocks, format="csr")
-    return m2
 
 
 def combined_representation(m2, m1):
