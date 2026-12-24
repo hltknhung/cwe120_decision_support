@@ -1,0 +1,15 @@
+Copyright (c) 2026 Mariana Lizette Méndez Pérez, Johana Guadalupe Barco Pacheco, Ho Le Thi Kim Nhung,
+Radek Silhavy, Petr Silhavy. All rights reserved.
+
+This repository is made available solely so that readers and reviewers of the paper "An Empirical
+Decision-Support Framework for CWE-120 Alert Prioritization Using Machine Learning" can inspect the code
+and verify the reported results.
+
+Permission is granted to view the code and to run it, unmodified, for the purpose of verifying these
+results. No other right is granted. In particular, the code may not be copied, modified, redistributed,
+published, or used in other work, in whole or in part, without the prior written permission of the authors.
+
+The Draper VDISC dataset is not part of this repository and remains subject to its own license and terms.
+
+THE CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE
+AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE CODE.
